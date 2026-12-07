@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include <iostream>
 #include <random>
 #include <string>
@@ -57,6 +58,13 @@ static void run(void (*matmul)(const T *, const T *, T *, unsigned int, unsigned
 
     float ms = 0.0f;
     cudaEventElapsedTime(&ms, start, stop);
+
+    // A failed launch (for example block_dim > 32) would otherwise print wrong results silently
+    cudaError_t err = cudaGetLastError();
+    if (err != cudaSuccess) {
+        std::cerr << "CUDA error: " << cudaGetErrorString(err) << "\n";
+        std::exit(1);
+    }
 
     std::cout << C[0] << "\n";
     std::cout << C[count - 1] << "\n";

@@ -7,7 +7,7 @@ __global__ void matmul_kernel(const T *A, const T *B, T *C, unsigned int n) {
     T *tile_A = reinterpret_cast<T *>(shared_bytes);
     T *tile_B = tile_A + blockDim.x * blockDim.y;
 
-    unsigned int bd = blockDim.x; // block_dim 
+    unsigned int bd = blockDim.x; // block_dim
     unsigned int tx = threadIdx.x;
     unsigned int ty = threadIdx.y;
     unsigned int row = blockIdx.y * bd + ty;
