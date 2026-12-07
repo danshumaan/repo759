@@ -5,6 +5,7 @@
 #include "matmul.cuh"
 
 // Moves a managed array to the GPU, so timing does not include moving data
+// Code snippet obtained from Claude
 static void prefetch_to_gpu(const void *ptr, size_t bytes) {
     int device;
     cudaGetDevice(&device);
