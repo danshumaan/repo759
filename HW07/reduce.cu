@@ -1,5 +1,8 @@
 #include "reduce.cuh"
 
+// This file was generated using Claude, after I provided an explanation
+// from the slides.
+
 // Reduction #4, "first add during global load": each block sums 2 * blockDim.x elements of
 // g_idata and writes its partial sum to g_odata[blockIdx.x]. Each thread adds two elements
 // while loading them into shared memory, then the block sums its shared array with

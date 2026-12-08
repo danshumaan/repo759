@@ -1,5 +1,6 @@
 #include "matmul.cuh"
 
+// Minor editing and proof-reading by Claude.
 // Tiled matrix multiplication C = A B for n x n row-major matrices.
 template <typename T>
 __global__ void matmul_kernel(const T *A, const T *B, T *C, unsigned int n) {

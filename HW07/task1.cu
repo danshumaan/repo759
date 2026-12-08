@@ -20,6 +20,7 @@ static void prefetch_to_gpu(const void *ptr, size_t bytes) {
 #endif
 }
 
+// Reused and modified snippets from previous submissions
 template <typename T>
 static void run(void (*matmul)(const T *, const T *, T *, unsigned int, unsigned int),
                 unsigned int n, unsigned int block_dim, unsigned int seed) {
